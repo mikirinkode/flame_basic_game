@@ -82,6 +82,26 @@ class MyGame extends FlameGame {
     add(HUD());
 
     pauseEngine();
+
+        // add(
+      // RouterComponent(
+        // initialRoute: 'menu',
+        // routes: {
+        //   'menu': Route(
+        //     MenuScreen(),
+        //     transition: RouteTransition.fade(), // Fade effect
+        //   ),
+        //   'game': Route(
+        //     GameScreen(),
+        //     transition: RouteTransition.slide(direction: AxisDirection.left), // Slide effect
+        //   ),
+        //   'gameover': Route(
+        //     GameOverScreen(),
+        //     transition: RouteTransition.scale(), // Zoom effect
+        //   ),
+        // },
+      // ),
+    // );
   }
 
   @override
