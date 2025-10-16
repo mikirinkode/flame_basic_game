@@ -1,5 +1,5 @@
-import 'package:flame_basic_game/data/game_stats_model.dart';
-import 'package:flame_basic_game/my_game.dart';
+import 'package:flame_basic_game/old/data/game_stats_model.dart';
+import 'package:flame_basic_game/old/my_game.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -55,7 +55,7 @@ class GameStatOverlay extends StatelessWidget {
                       title: "Tower",
                       enableActionBtn: (gameStats?.coins ?? 0) >= 3 ,
                       onActionClicked: () {
-                        gameRef.upgradeTower();
+                        // gameRef.upgradeTower();
                       },
                     ),
                     const SizedBox(height: 8),

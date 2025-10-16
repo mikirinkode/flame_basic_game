@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flame/components.dart';
-import 'package:flame_basic_game/components/enemy_knight.dart';
-import 'package:flame_basic_game/my_game.dart';
+import 'package:flame_basic_game/old/components/enemy_knight.dart';
+import 'package:flame_basic_game/old/my_game.dart';
 
 class OldArrow extends SpriteComponent with HasGameRef<MyGame> {
    double speed = 500;

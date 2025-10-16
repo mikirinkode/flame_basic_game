@@ -4,10 +4,10 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
-import 'package:flame_basic_game/components/new_arrow.dart';
-import 'package:flame_basic_game/components/tower_arrow.dart';
-import 'package:flame_basic_game/components/enemy_knight.dart';
-import 'package:flame_basic_game/my_game.dart';
+import 'package:flame_basic_game/old/components/new_arrow.dart';
+import 'package:flame_basic_game/old/components/tower_arrow.dart';
+import 'package:flame_basic_game/old/components/enemy_knight.dart';
+import 'package:flame_basic_game/old/my_game.dart';
 import 'package:flutter/material.dart';
 
 class Tower extends SpriteComponent with HasGameRef<MyGame> {

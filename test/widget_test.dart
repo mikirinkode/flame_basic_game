@@ -8,7 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flame_basic_game/_bak/simple_tower_defense/main.dart';
+import 'package:flame_basic_game/old/_bak/simple_tower_defense/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
