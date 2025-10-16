@@ -37,7 +37,7 @@ class Bug extends SpriteAnimationComponent with HasGameRef<AntFitnessGame> {
   void update(double dt) {
     super.update(dt);
     // house position
-    final housePosition = gameRef.antHouseComponent.positionX;
+    final housePosition = gameRef.antHouse.positionX;
 
     final isHouseReached = position.x >= housePosition;
     print("position.x: ${position.x}, housePosition: ${housePosition}");
