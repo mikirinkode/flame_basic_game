@@ -7,10 +7,17 @@ import 'package:flutter/material.dart';
 
 typedef LandableComponent = PositionComponent;
 
+enum AntDirection {
+  leftToRight,
+  rightToLeft,
+}
+
 class Ant extends SpriteAnimationComponent with HasGameRef<AntFitnessGame> {
   double velocityY = 0.0;
   final double gravity = 500; // adjust as needed
   late double _movementSpeed;
+  late AntDirection _direction;
+  late String _spritePath;
   double antYPosition = 0;
 
   late SpriteAnimation walkAnimation;
@@ -20,18 +27,23 @@ class Ant extends SpriteAnimationComponent with HasGameRef<AntFitnessGame> {
   LandableComponent? _currentPlatform;
 
   Ant({
-    required Vector2 startPosition,
-    double movementSpeed = 100,
     required this.id,
-  }) : super(position: startPosition, anchor: Anchor.bottomRight) {
+    required String spritePath,
+    required AntDirection direction,
+    required Vector2 startPosition,
+    required Anchor anchor,
+    double movementSpeed = 100,
+  }) : super(position: startPosition, anchor: anchor) {
     _movementSpeed = movementSpeed;
+    _direction = direction;
     antYPosition = startPosition.y;
+    _spritePath = spritePath;
   }
 
   @override
   Future<void> onLoad() async {
     // return super.onLoad();
-    final walkSheet = await gameRef.images.load("ant_walk_cropped.png");
+    final walkSheet = await gameRef.images.load(_spritePath);
 
     walkAnimation = SpriteAnimation.fromFrameData(
       walkSheet,
@@ -56,8 +68,14 @@ class Ant extends SpriteAnimationComponent with HasGameRef<AntFitnessGame> {
     final antIsOnRightPlatform = (position.x >= gameRef.rightPlatform.left && position.x <= gameRef.rightPlatform.right) && (position.y >= gameRef.rightPlatform.top + (GameConstants.platformHeightBuffer -10) && position.y <= gameRef.rightPlatform.top + GameConstants.platformHeightBuffer +5 );
 
 
+
+
     // --- 1️⃣ Move horizontally ---
-    position.x += _movementSpeed * dt;
+    if (_direction == AntDirection.leftToRight) {
+      position.x += _movementSpeed * dt;
+    } else {
+      position.x -= _movementSpeed * dt;
+    }
 
     // --- 2️⃣ Check if ant is on any ground/platform ---
     bool onAnyGround = false;
@@ -75,6 +93,43 @@ class Ant extends SpriteAnimationComponent with HasGameRef<AntFitnessGame> {
       } else if (antIsOnRightPlatform) {
         position.y = gameRef.rightPlatform.y + GameConstants.platformHeightBuffer;
       }
+    }
+
+    final antHouse = gameRef.antHouse;
+  
+    debugPrint("top ${antHouse.top}, bottom ${antHouse.bottom}, left ${antHouse.left}, right ${antHouse.right}, center point ${antHouse.centerPoint}, screen width ${gameRef.size.x /2}, screen height ${gameRef.size.y /2}");
+
+    // final housePositionX = gameRef.antHouse.positionX;
+    // final housePositionY = gameRef.antHouse.positionY;
+    // final houseHighestY = gameRef.size.y / 2 - 20;
+    // final houseLowestY = housePositionY + 50;
+    bool isHouseReached = false;
+    if (_direction == AntDirection.leftToRight) {
+      isHouseReached = position.x >= antHouse.left + antHouse.width * 0.2  && (position.y >= antHouse.top && position.y <= antHouse.bottom);
+    } else {
+      isHouseReached = position.x <= antHouse.right - antHouse.width * 0.7 && (position.y >= antHouse.top && position.y <= antHouse.bottom);
+    }
+
+    // bool isHouseReached = false;
+    // if (position.x >= housePositionX &&
+    //     (position.y >= houseHighestY && position.y <= houseLowestY)) {
+    //   isHouseReached = true;
+    // }
+
+    // final isHouseReached = position.x >= housePositionX &&
+    //     (position.y >= houseHighestY && position.y <= houseLowestY);
+
+    if (isHouseReached) {
+      removeFromParent();
+      gameRef.reduceAntCount();
+    } 
+
+    final seaYPosition = gameRef.seaBackground.seaTopY +
+        100; // extra 100 to make ant looks enter middle of water
+
+    if (position.y >= seaYPosition) {
+      removeFromParent();
+      gameRef.reduceAntCount();
     }
 
     // for (final ground in [
