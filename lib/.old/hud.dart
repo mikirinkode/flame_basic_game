@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flame/components.dart';
-import 'package:flame_basic_game/old/my_game.dart';
+import 'package:flame_basic_game/.old/my_game.dart';
 import 'package:flutter/material.dart';
 
 class HUD extends Component with HasGameRef<MyGame> {

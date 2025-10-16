@@ -1,8 +1,8 @@
 import 'package:flame/game.dart';
 import 'package:flame_basic_game/ant_fitness_game.dart';
-import 'package:flame_basic_game/old/my_game.dart';
-import 'package:flame_basic_game/old/overlay/game_over_overlay.dart';
-import 'package:flame_basic_game/old/overlay/main_menu_overlay.dart';
+import 'package:flame_basic_game/.old/my_game.dart';
+import 'package:flame_basic_game/.old/overlay/game_over_overlay.dart';
+import 'package:flame_basic_game/.old/overlay/main_menu_overlay.dart';
 import 'package:flutter/material.dart';
 
 class PoseGameApp extends StatefulWidget {

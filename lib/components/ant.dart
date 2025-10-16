@@ -33,82 +33,79 @@ class Ant extends SpriteAnimationComponent with HasGameRef<AntFitnessGame> {
     animation = walkAnimation;
   }
 
-   @override
+  @override
   void update(double dt) {
     super.update(dt);
     // final minAcceptedY = (gameRef.size.y / 2);
-    
+
     final antWidth = size.x;
-    final groundWidth = gameRef.leftGroundBackground.size.x  + (antWidth / 2); // extra ant width to make ant fall after reach the end of ground plus half of ant width
-    final platformPositionY = gameRef.leftPlatformComponent.positionY + 50; // extra 50 to make ant looks enter middle grass of platform
-    final platformEndPositionX = gameRef.leftPlatformComponent.endPositionX + (antWidth / 2); // extra ant width to make ant fall after reach the end of platform plus half of ant width
+    final leftGroundWidth = gameRef.leftGroundBackground.size.x +
+        (antWidth /
+            2); // extra ant width to make ant fall after reach the end of ground plus half of ant width
+    final platformPositionY = gameRef.leftPlatformComponent.positionY +
+        50; // extra 50 to make ant looks enter middle grass of platform
+    final platformEndPositionX = gameRef.leftPlatformComponent.endPositionX +
+        (antWidth /
+            2); // extra ant width to make ant fall after reach the end of platform plus half of ant width
     final housePositionX = gameRef.antHouseComponent.positionX;
     final housePositionY = gameRef.antHouseComponent.positionY;
     final houseHighestY = gameRef.size.y / 2 - 20;
     final houseLowestY = housePositionY + 50;
-    final seaYPosition = gameRef.seaBackground.seaTopY  + 100; // extra 100 to make ant looks enter middle of water
+    final seaYPosition = gameRef.seaBackground.seaTopY +
+        100; // extra 100 to make ant looks enter middle of water
 
-    final isHouseReached = position.x >= housePositionX && (position.y >= houseHighestY && position.y <= houseLowestY);
-    debugPrint("posisition.y: ${position.y}, houseHighestY: $houseHighestY, houseLowestY: $houseLowestY");
+    final isHouseReached = position.x >= housePositionX &&
+        (position.y >= houseHighestY && position.y <= houseLowestY);
+    debugPrint(
+        "posisition.y: ${position.y}, houseHighestY: $houseHighestY, houseLowestY: $houseLowestY");
     // debugPrint("position.x: ${position.x}, position.y: ${position.y}, groundWidth: ${groundWidth}, seaYPosition: ${seaYPosition}, platformPositionY: ${platformPositionY}, platformEndPositionX: ${platformEndPositionX}, houseXPosition: ${housePositionX}, houseYPosition: ${housePositionY}, houseHighestY: ${houseHighestY}, houseLowestY: ${houseLowestY}");
 
     // if ant position reach out end of ground, then it will fall to the top platform
     // if the platform is above the ant, then it will fall
     // also if the ant position reach out end of platform then it will fall
-    final antIsOutsideGround = position.x >= (groundWidth);
+    final antIsOnLeftGround = position.x <= (leftGroundWidth);
     final antIsOnPlatfomWidthRange = position.x <= platformEndPositionX;
     final mideLane = gameRef.size.y / 2; // 400
-    final isOnMinYTopRange = (position.y >= mideLane - 5) && (position.y <= mideLane + 25);
-    final isOnPlatformTopRange = (position.y >= platformPositionY - 5 && position.y <= platformPositionY + 10) ; 
+    final isOnMinYTopRange =
+        (position.y >= mideLane - 5) && (position.y <= mideLane + 25);
+    final isOnPlatformTopRange = (position.y >= platformPositionY - 5 &&
+        position.y <= platformPositionY + 10);
     // debugPrint("position.x: ${position.x}, position.y: ${position.y}, platformPositionY: ${platformPositionY}, platformEndPositionX: ${platformEndPositionX}, antIsBelowPlatform: $antIsBelowPlatform, antIsOnPlatfomWidthRange: $antIsOnPlatfomWidthRange, isOnPlatformTopRange: $isOnPlatformTopRange");
 
-    if (antIsOutsideGround) {
-      if (antIsOnPlatfomWidthRange){
-          // if ant is above the platform, then it will fall too, 
-          // but if ant is near the platform, then it will stop falling 
-          if (isOnPlatformTopRange){
-            position.y = platformPositionY;
-          } else {
-            position.y += _movementSpeed * dt;
-          }
-
-        // if (antIsBelowPlatform){
-        //   position.y += _movementSpeed * dt; 
-        // } else {
-        // }
-      } else{
-        if (isOnMinYTopRange){
-          position.y = mideLane;
+    if (!antIsOnLeftGround) {
+      if (antIsOnPlatfomWidthRange) {
+        // if ant is above the platform, then it will fall too,
+        // but if ant is near the platform, then it will stop falling
+        if (isOnPlatformTopRange) {
+          position.y = platformPositionY; // make ant land on top of platform
+        } else {
+          position.y += _movementSpeed * dt;
+        }
+      } else {
+        if (isOnMinYTopRange) {
+          position.y = mideLane; // make ant land on middle lane
         } else {
           position.y += _movementSpeed * dt;
         }
       }
-      // if (position.y >= platformPositionY ) {
-      //   // if (position.x <= platformEndPositionX) {
-      //   //   position.y = platformPositionY;
-      //   // } else {
-      //   //   position.y += _movementSpeed * dt;
-      //   // }
-      // } else {
-      //   position.y += _movementSpeed * dt;
-      // }
     }
 
-      if (position.y >= seaYPosition) {
-        removeFromParent();
-        gameRef.reduceAntCount();
-      }
+    if (position.y >= seaYPosition) {
+      removeFromParent();
+      gameRef.reduceAntCount();
+    }
 
     if (!isHouseReached) {
       // change position every second
       position.x += _movementSpeed * dt;
     } else {
-      removeFromParent();
-      gameRef.reduceAntCount();
+      position.x += _movementSpeed * dt;
+      // removeFromParent();
+      // gameRef.reduceAntCount();
     }
   }
 
-  void changeAntYPosition(double y){
+  void changeAntYPosition(double y) {
     position.y = y;
   }
 }

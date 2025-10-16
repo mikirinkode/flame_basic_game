@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flame/sprite.dart';
-import 'package:flame_basic_game/old/my_game.dart';
+import 'package:flame_basic_game/.old/my_game.dart';
 import 'package:flutter/material.dart';
 
 class EnemyKnight extends SpriteAnimationComponent with HasGameRef<MyGame> {
